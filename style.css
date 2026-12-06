@@ -1,0 +1,214 @@
+/* ===== Shared style for all my pages ===== */
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: #1b1c1e;
+  color: #e9e6df;
+  font-family: "Courier New", Courier, monospace;
+  line-height: 1.6;
+  padding: 30px 20px 60px;
+}
+.page {
+  max-width: 900px;
+  margin: 0 auto;
+}
+a {
+  color: inherit;
+}
+
+/* ===== Menu ===== */
+nav {
+  display: flex;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 10px;
+  font-weight: bold;
+  margin-bottom: 60px;
+}
+nav ul {
+  display: flex;
+  gap: 20px;
+  list-style: none;
+}
+nav a {
+  text-decoration: none;
+}
+nav a:hover {
+  color: #e8432e;
+}
+
+/* ===== Big title ===== */
+h1 {
+  font-size: 3.4rem;
+  line-height: 1.1;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+.sub {
+  color: #9a968c;
+  margin: 12px 0 60px;
+  font-size: 1.1rem;
+}
+
+/* ===== Sections ===== */
+section {
+  margin-bottom: 70px;
+}
+h2 {
+  font-size: 1.1rem;
+  color: #9a968c;
+  letter-spacing: 2px;
+  margin-bottom: 16px;
+}
+h2::before {
+  content: "// ";
+  color: #e8432e;
+}
+p {
+  margin-bottom: 14px;
+  max-width: 680px;
+}
+
+/* ===== Skills look like stamps ===== */
+.skills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+}
+.skills li {
+  border: 2px solid #e9e6df;
+  padding: 2px 12px;
+  font-weight: bold;
+}
+.skills li:nth-child(odd) {
+  transform: rotate(-2deg);
+}
+.skills li:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+/* ===== Square cards ===== */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+  gap: 16px;
+}
+
+/* ===== One card ===== */
+.card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  aspect-ratio: 1 / 1; /* makes it a square */
+  padding: 18px;
+  background: #242528;
+  border: 1px solid #3a3b3e;
+  color: #e9e6df;
+  text-decoration: none;
+  transition: border-color 0.2s, transform 0.2s;
+}
+/* Card moves up a little when the mouse is on it */
+.card:hover {
+  border-color: #e8432e;
+  transform: translateY(-4px);
+}
+.card.soon {
+  color: #6b6860;
+}
+.card.soon:hover {
+  border-color: #3a3b3e;
+  transform: none;
+}
+
+.card .top {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #9a968c;
+}
+.card h3 {
+  font-size: 1.15rem;
+  text-transform: uppercase;
+  margin: 14px 0 8px;
+}
+.card ul {
+  list-style: none;
+  font-size: 0.85rem;
+  color: #b8b4aa;
+}
+.card ul li::before {
+  content: "- ";
+  color: #e8432e;
+}
+/* "Open" sits at the bottom of the card */
+.card .open {
+  margin-top: auto;
+  font-weight: bold;
+  text-decoration: none;
+}
+.card .open:hover,
+.card:hover .open {
+  color: #e8432e;
+}
+
+/* Small "passed" label */
+.passed {
+  color: #e8432e;
+  font-weight: bold;
+}
+
+/* ===== Contact ===== */
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  list-style: none;
+}
+.links a,
+button {
+  display: inline-block;
+  background: none;
+  color: #e9e6df;
+  border: 2px solid #e9e6df;
+  padding: 6px 14px;
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.6;
+  font-weight: bold;
+  text-decoration: none;
+  cursor: pointer;
+}
+.links a:hover,
+button:hover {
+  background: #e8432e;
+  border-color: #e8432e;
+  color: #1b1c1e;
+}
+
+footer {
+  color: #6b6860;
+  font-size: 0.9rem;
+}
+
+/* ===== Phone screens ===== */
+@media (max-width: 600px) {
+  h1 {
+    font-size: 2.2rem;
+  }
+  .cards {
+    grid-template-columns: 1fr 1fr;
+  }
+  .card {
+    aspect-ratio: auto;
+    min-height: 200px;
+  }
+}
