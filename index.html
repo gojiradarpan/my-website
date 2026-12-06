@@ -4,197 +4,84 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Darpan Bhandari</title>
-    <style>
-      html {
-        scroll-behavior: smooth;
-      }
-      * {
-        box-sizing: border-box;
-        margin: 0;
-        padding: 0;
-      }
-      body {
-        background: #f3eee3;
-        color: #111111;
-        font-family:
-          system-ui,
-          -apple-system,
-          sans-serif;
-        line-height: 1.6;
-        max-width: 800px;
-        margin: 0 auto;
-        padding: 20px;
-      }
-      header,
-      section,
-      footer {
-        padding: 32px 0;
-        border-bottom: 1px solid #111111;
-      }
-      footer {
-        border-bottom: none;
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-      }
-      nav {
-        display: flex;
-        justify-content: space-between;
-        align-items: center;
-        margin-bottom: 32px;
-      }
-      nav ul,
-      section ul,
-      footer ul {
-        display: flex;
-        gap: 16px;
-        list-style: none;
-        flex-wrap: wrap;
-      }
-      a {
-        color: #111111;
-        text-decoration: none;
-        font-weight: 600;
-      }
-      a:hover {
-        color: #d9541e;
-      }
-      h1 {
-        font-size: 2.2rem;
-        margin: 8px 0;
-      }
-      h2 {
-        font-size: 1.4rem;
-        margin-bottom: 16px;
-      }
-      p {
-        margin-bottom: 12px;
-      }
-      .accent {
-        color: #d9541e;
-        font-weight: 600;
-      }
-      section ul li {
-        border: 1px solid #111111;
-        padding: 6px 14px;
-        border-radius: 6px;
-      }
-      .grid {
-        display: grid;
-        grid-template-columns: repeat(3, 1fr);
-        gap: 16px;
-      }
-      article {
-        border: 1px solid #111111;
-        padding: 16px;
-        border-radius: 8px;
-      }
-      button {
-        background: #d9541e;
-        color: #f3eee3;
-        border: 1px solid #111111;
-        padding: 6px 12px;
-        border-radius: 6px;
-        font-weight: 600;
-        cursor: pointer;
-      }
-      @media (max-width: 600px) {
-        nav,
-        footer {
-          flex-direction: column;
-          align-items: flex-start;
-          gap: 16px;
-        }
-        .grid {
-          grid-template-columns: 1fr;
-        }
-      }
-    </style>
+    <link rel="stylesheet" href="style.css" />
   </head>
   <body>
-    <header>
+    <div class="page">
       <nav>
-        <a href="#">Darpan Bhandari</a>
+        <a href="#">DARPAN BHANDARI</a>
         <ul>
-          <li><a href="#about">About</a></li>
-          <li><a href="#skills">Skills</a></li>
-          <li><a href="#projects">Projects</a></li>
-          <li><a href="#contact">Contact</a></li>
+          <li><a href="#about">ABOUT</a></li>
+          <li><a href="#skills">SKILLS</a></li>
+          <li><a href="#projects">PROJECTS</a></li>
+          <li><a href="#contact">CONTACT</a></li>
         </ul>
       </nav>
-      <p class="accent">First-Year Industrial IT Student • LAB University of Applied Sciences</p>
-      <h1>Hi, I'm Darpan Bhandari.</h1>
-    </header>
 
-    <main>
-      <section id="about">
-        <h2>About Me</h2>
-        <p>Hi, I'm Darpan Bhandari, a first-year Industrial Information Technology student at LAB University of Applied Sciences in Finland. I’m originally from Butwal, Nepal.</p>
-        <p>I'm currently learning HTML, CSS, Javascript, Python and Git, and this website is where I share my projects as I grow. Before starting my IT studies, I studied hospitality and business, which gave me good teamwork and communication skills. My goal is to keep building my skills step by step and work in software or industrial IT in the future. Outside of coding, I enjoy music.</p>
-      </section>
+      <header>
+        <h1>Darpan<br />Bhandari</h1>
+        <p class="sub">Industrial IT student in Finland. A beginner, building my way out of it.</p>
+      </header>
 
-      <section id="skills">
-        <h2>Skills</h2>
-        <ul>
-          <li>HTML</li>
-          <li>CSS</li>
-          <li>JavaScript</li>
-          <li>Python</li>
-          <li>Git</li>
-        </ul>
-      </section>
+      <main>
+        <section id="about">
+          <h2>ABOUT</h2>
+          <p>I'm a first-year Industrial Information Technology student at LAB University of Applied Sciences in Finland.</p>
+          <p>Before IT, I studied hospitality and business in Nepal and worked abroad in Kuwait. I always did well in school, and I was always fascinated by people who code, so I decided to switch to IT.</p>
+          <p>Right now I'm a beginner, and I want to get past this phase badly. I like to figure things out on my own. I want to feel what I can actually build with code.</p>
+          <p>Outside of coding, I listen to a lot of music. Heavy metal is my favourite, but my Spotify Wrapped says I listened to over 300 genres this year.</p>
+        </section>
 
-      <section id="projects">
-        <h2>Projects</h2>
-        <div class="grid">
-          <article>
-            <p class="accent">JavaScript</p>
-            <h3>Calculators</h3>
-            <p>Three calculators: one with a dropdown, one with radio buttons and one with ▲▼ buttons. It also checks for empty input and division by zero.</p>
-            <a href="projects/calculators.html" target="_blank">Open →</a>
-          </article>
-          <article>
-            <p class="accent">JavaScript</p>
-            <h3>Google Map Search</h3>
-            <p>Type a street and a city, and the Google map on the page moves to that address.</p>
-            <a href="projects/map_search.html" target="_blank">Open →</a>
-          </article>
-          <article>
-            <p class="accent">JavaScript • Loops</p>
-            <h3>Loop Tasks</h3>
-            <p>A small mini-site with three loop programs: factorial, sum of 1 to N, and odd/even sums.</p>
-            <a href="projects/loop-tasks/index.html" target="_blank">Open →</a>
-          </article>
-          <article>
-            <p class="accent">JavaScript</p>
-            <h3>String Handling</h3>
-            <p>Counts the L letters and the vowels (also å, ä, ö) in a text and checks if a word is a palindrome.</p>
-            <a href="projects/string_handling.html" target="_blank">Open →</a>
-          </article>
-          <article>
-            <p class="accent">Final Task</p>
-            <h3>Personal Identity Code</h3>
-            <p>Checks a Finnish personal identity code, shows sex and age, calculates the check character and creates new codes.</p>
-            <a href="projects/pic.html" target="_blank">Open →</a>
-          </article>
-        </div>
-      </section>
+        <section id="skills">
+          <h2>SKILLS</h2>
+          <ul class="skills">
+            <li>HTML</li>
+            <li>CSS</li>
+            <li>JAVASCRIPT</li>
+            <li>PYTHON</li>
+            <li>GIT</li>
+          </ul>
+        </section>
 
-      <section id="contact">
-        <h2>Contact</h2>
-        <p>Feel free to reach out if you'd like to connect or work together.</p>
-        <ul>
-          <li><a href="https://github.com/gojiradarpan" target="_blank">GitHub</a></li>
-          <li><a href="https://www.linkedin.com/in/darpan-bhandari-2a6213313/" target="_blank">LinkedIn</a></li>
-          <li><a href="mailto:darpanbh25@gmail.com">Email</a></li>
-          <li><button id="copy-btn">Copy Email</button></li>
-        </ul>
-      </section>
-    </main>
+        <section id="projects">
+          <h2>PROJECTS</h2>
+          <div class="cards">
+            <a class="card" href="projects/school-assignments/index.html">
+              <div class="top"><span>FOLDER 01</span><span class="date">2026</span></div>
+              <h3>School Assignments</h3>
+              <ul>
+                <li>Web Developing course</li>
+                <li>LAB, autumn 2026</li>
+                <li>5 projects</li>
+              </ul>
+              <span class="open">OPEN</span>
+            </a>
+            <div class="card soon">
+              <div class="top"><span>FOLDER 02</span></div>
+              <h3>Personal Projects</h3>
+              <ul>
+                <li>Coming soon</li>
+              </ul>
+            </div>
+          </div>
+        </section>
 
-    <footer>
-      <p>© Darpan Bhandari</p>
-    </footer>
+        <section id="contact">
+          <h2>CONTACT</h2>
+          <p>Want to connect or work together? Reach out.</p>
+          <ul class="links">
+            <li><a href="https://github.com/gojiradarpan" target="_blank">GITHUB</a></li>
+            <li><a href="https://www.linkedin.com/in/darpan-bhandari-2a6213313/" target="_blank">LINKEDIN</a></li>
+            <li><a href="mailto:darpanbh25@gmail.com">EMAIL</a></li>
+            <li><button id="copy-btn">COPY EMAIL</button></li>
+          </ul>
+        </section>
+      </main>
+
+      <footer>
+        <p>© Darpan Bhandari</p>
+      </footer>
+    </div>
 
     <script>
       const btn = document.getElementById("copy-btn");
@@ -205,8 +92,8 @@
         box.select();
         document.execCommand("copy");
         document.body.removeChild(box);
-        btn.textContent = "Copied!";
-        setTimeout(() => (btn.textContent = "Copy Email"), 2000);
+        btn.textContent = "COPIED!";
+        setTimeout(() => (btn.textContent = "COPY EMAIL"), 2000);
       });
     </script>
   </body>
