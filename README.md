@@ -43,7 +43,7 @@ open index.html
 ## 👤 Contact
 
 - GitHub: [@gojiradarpan](https://github.com/gojiradarpan)
-- LinkedIn: [Darpan Bhandari](https://www.linkedin.com/in/darpan-bhandari-2a6213313/)
+- LinkedIn: [Darpan Bhandari](https://www.linkedin.com/in/darpanbhandari/)
 
 ---
 
