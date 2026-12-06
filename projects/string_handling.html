@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <title>Text Tasks</title>
+  </head>
+  <body>
+    <h2>Task 1: Count L letters</h2>
+    <input type="text" id="input1" placeholder="Write a word or phrase" />
+    <button onclick="countL()">Check</button>
+    <p id="result1"></p>
+
+    <h2>Task 2: Count vowels</h2>
+    <input type="text" id="input2" placeholder="Write a word or phrase" />
+    <button onclick="countVowels()">Check</button>
+    <p id="result2"></p>
+
+    <h2>Task 3: Palindrome</h2>
+    <input type="text" id="input3" placeholder="Write a word or phrase" />
+    <button onclick="checkPalindrome()">Check</button>
+    <p id="result3"></p>
+
+    <script>
+      function countL() {
+        let text = document.getElementById("input1").value;
+        let count = 0;
+
+        for (let letter of text) {
+          if (letter == "l" || letter == "L") {
+            count = count + 1;
+          }
+        }
+
+        document.getElementById("result1").innerText = text + " contains " + count + "xL characters";
+      }
+
+      function countVowels() {
+        let text = document.getElementById("input2").value;
+        let vowels = "aeiouyåäö";
+        let count = 0;
+
+        // toLowerCase() makes capital letters small
+        for (let letter of text.toLowerCase()) {
+          if (vowels.includes(letter)) {
+            count = count + 1;
+          }
+        }
+
+        document.getElementById("result2").innerText = text + " contains " + count + " vowels.";
+      }
+
+      function checkPalindrome() {
+        let text = document.getElementById("input3").value;
+        let small = text.toLowerCase();
+
+        let backwards = "";
+        for (let letter of small) {
+          backwards = letter + backwards;
+        }
+
+        if (small == backwards) {
+          document.getElementById("result3").innerText = text + " is palindrome.";
+        } else {
+          document.getElementById("result3").innerText = text + " is NOT palindrome.";
+        }
+      }
+    </script>
+  </body>
+</html>
