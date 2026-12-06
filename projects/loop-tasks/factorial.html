@@ -1,0 +1,40 @@
+<!doctype html>
+<html>
+  <head>
+    <title>Factorial</title>
+    <style>
+      .box {
+        width: fit-content;
+        margin: 40px auto;
+        padding: 16px;
+        border: 1px solid;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="box">
+      <h1>Factorial</h1>
+      <p>Enter a non-negative number. The program multiplies all whole numbers from 1 to N to find its factorial.</p>
+      <p>Give N:</p>
+      <input type="number" id="n" />
+      <button onclick="calculate()">Calculate</button>
+      <p id="answer"></p>
+    </div>
+
+    <script>
+      function calculate() {
+        let n = Number(document.getElementById("n").value);
+        let result = 1;
+
+        if (n < 0) {
+          document.getElementById("answer").innerHTML = "Answer: Unspecified";
+        } else {
+          for (let i = 1; i <= n; i++) {
+            result = result * i;
+          }
+          document.getElementById("answer").innerHTML = "Answer: " + result;
+        }
+      }
+    </script>
+  </body>
+</html>
