@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Loop Tasks | Darpan Bhandari</title>
+<style>
+* {
+box-sizing: border-box;
+margin: 0;
+padding: 0;
+}
+body {
+background: #f3eee3;
+color: #111111;
+font-family:
+system-ui,
+-apple-system,
+sans-serif;
+line-height: 1.6;
+max-width: 800px;
+margin: 0 auto;
+padding: 20px;
+}
+header,
+section {
+padding: 32px 0;
+border-bottom: 1px solid #111111;
+}
+nav {
+display: flex;
+justify-content: space-between;
+align-items: center;
+margin-bottom: 32px;
+}
+a {
+color: #111111;
+text-decoration: none;
+font-weight: 600;
+}
+a:hover {
+color: #d9541e;
+}
+h1 {
+font-size: 2.2rem;
+margin: 8px 0;
+}
+p {
+margin-bottom: 12px;
+}
+.accent {
+color: #d9541e;
+font-weight: 600;
+}
+.grid {
+display: grid;
+grid-template-columns: repeat(3, 1fr);
+gap: 16px;
+}
+article {
+border: 1px solid #111111;
+padding: 16px;
+border-radius: 8px;
+}
+@media (max-width: 600px) {
+.grid {
+grid-template-columns: 1fr;
+}
+}
+</style>
+</head>
+<body>
+<header>
+<nav>
+<a href="../../index.html">Darpan Bhandari</a>
+<a href="../../index.html#projects">← Back to Projects</a>
+</nav>
+<p class="accent">JavaScript • Loops</p>
+<h1>Loop Tasks</h1>
+<p>Three small programs where I practised for loops in JavaScript. Each one asks for a number N and loops from 1 to N.</p>
+</header>
+
+<section>
+<div class="grid">
+<article>
+<p class="accent">Task 1</p>
+<h3>Factorial</h3>
+<p>Multiplies all whole numbers from 1 to N. Example: 5! = 120.</p>
+<a href="factorial.html">Open →</a>
+</article>
+<article>
+<p class="accent">Task 2</p>
+<h3>Sum of Numbers</h3>
+<p>Adds all numbers from 1 to N. Example: N = 5 gives 15.</p>
+<a href="sum.html">Open →</a>
+</article>
+<article>
+<p class="accent">Task 3</p>
+<h3>Odd and Even Sum</h3>
+<p>Adds the odd and the even numbers from 1 to N separately.</p>
+<a href="oddeven.html">Open →</a>
+</article>
+</div>
+</section>
+</body>
+</html>
