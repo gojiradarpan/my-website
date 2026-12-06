@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Map Search</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        input {
+            padding: 6px;
+            margin: 5px;
+        }
+        button {
+            padding: 6px 14px;
+            cursor: pointer;
+        }
+        iframe {
+            margin-top: 15px;
+            border: 1px solid #ccc;
+        }
+    </style>
+</head>
+<body>
+
+    <h1>Find an address on Google Maps</h1>
+
+    <!-- Two text inputs: street and city -->
+    <label for="street">Street:</label>
+    <input type="text" id="street" placeholder="e.g. Mukkulankatu 19">
+
+    <label for="city">City:</label>
+    <input type="text" id="city" placeholder="e.g. Lahti">
+
+    <!-- Search button calls the JavaScript function -->
+    <button onclick="searchMap()">Search</button>
+
+    <br>
+
+    <!-- The iframe that shows the Google map (starts at Lahti) -->
+    <iframe id="mapFrame"
+            width="600"
+            height="450"
+            src="https://maps.google.com/maps?q=Lahti&output=embed">
+    </iframe>
+
+    <script>
+        // This function runs when the Search button is clicked
+        function searchMap() {
+            // 1. Read the values the user typed
+            let street = document.getElementById("street").value;
+            let city = document.getElementById("city").value;
+
+            // 2. Check that the user typed something
+            if (street === "" && city === "") {
+                alert("Please type a street and/or a city.");
+                return;
+            }
+
+            // 3. Join them into one address, e.g. "Mukkulankatu 19, Lahti"
+            let address = street + ", " + city;
+            console.log("Searching for: " + address);
+
+            // 4. encodeURIComponent makes spaces and ä/ö safe for a web address
+            let url = "https://maps.google.com/maps?q=" + encodeURIComponent(address) + "&output=embed";
+
+            // 5. Put the new address into the iframe's src -> the map updates
+            document.getElementById("mapFrame").src = url;
+        }
+    </script>
+
+</body>
+</html>
