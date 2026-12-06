@@ -15,7 +15,7 @@ My personal portfolio website. I'm a first-year **Industrial Information Technol
 |---------|------------------|
 | About | Who I am and why I switched to IT |
 | Skills | HTML, CSS, JavaScript, Python, Git |
-| Projects | School assignments from the LAB Web Developing course (autumn 2026), personal projects coming soon |
+| Projects | School assignments from the LAB Web Developing course (autumn 2026), personal projects |
 | Contact | GitHub, LinkedIn and email |
 
 ## 🗂️ Project structure
