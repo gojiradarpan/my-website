@@ -109,7 +109,7 @@ p {
   position: relative;
   display: flex;
   flex-direction: column;
-  aspect-ratio: 1 / 1; /* makes it a square */
+  min-height: 210px; /* every card is at least this tall */
   padding: 18px;
   background: #242528;
   border: 1px solid #3a3b3e;
