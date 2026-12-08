@@ -25,7 +25,8 @@ my-website/
 ├── index.html                  # Main page
 ├── style.css                   # Shared styles
 └── projects/
-    └── school-assignments/     # Web Developing course projects
+    ├── school-assignments/     # Web Developing course projects
+    └── personal-projects/      # Things I build on my own (Light Clock demo)
 ```
 
 ## 🛠️ Built with
@@ -37,8 +38,10 @@ Plain HTML, CSS and a little JavaScript — no frameworks. Hosted for free with 
 ```bash
 git clone https://github.com/gojiradarpan/my-website.git
 cd my-website
-open index.html
+open index.html   # macOS
 ```
+
+On Windows or Linux, just double-click `index.html` to open it in your browser.
 
 ## 👤 Contact
 
