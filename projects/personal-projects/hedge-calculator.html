@@ -5,14 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Hedge Calculator | Darpan Bhandari</title>
 <style>
-  /* Same colours and font as my portfolio site (style.css) */
+  @import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
   :root {
-    --bg: #1b1c1e;
-    --card: #242528;
-    --line: #3a3b3e;
-    --text: #e9e6df;
-    --muted: #9a968c;
-    --accent: #e8432e;
+    --bg: #111111;
+    --card: #1A1A1A;
+    --line: #2A2A2A;
+    --text: #FFFFFF;
+    --muted: #A3A3A3;
+    --accent: #99CC66;
     --good: #7cc47f;
     --bad: #e8432e;
     --warn: #f0a028;
@@ -20,7 +20,7 @@
   * { box-sizing: border-box; }
   body {
     margin: 0;
-    font-family: "Courier New", Courier, monospace;
+    font-family: "Inter", "SF Pro Text", -apple-system, sans-serif;
     line-height: 1.6;
     background: var(--bg);
     color: var(--text);
@@ -30,7 +30,6 @@
   }
   main { width: 100%; max-width: 760px; }
 
-  /* Back link, like on Light Clock */
   .back {
     display: inline-block; margin-bottom: 24px;
     color: var(--text); font-weight: bold; text-decoration: none;
@@ -43,13 +42,13 @@
   }
   .subtitle { color: var(--muted); margin: 0 0 24px; }
 
-  /* Tabs (mode + number of outcomes) */
   .tabs { display: flex; gap: 8px; margin-bottom: 12px; }
   .tab {
     flex: 1; padding: 8px; border: 2px solid var(--line);
     background: none; color: var(--muted);
     font-family: inherit; font-size: 0.95rem; font-weight: bold;
     cursor: pointer;
+    border-radius: 8px;
   }
   .tab:hover { border-color: var(--text); color: var(--text); }
   .tab.active { color: var(--bg); background: var(--accent); border-color: var(--accent); }
@@ -58,6 +57,7 @@
   .card {
     background: var(--card); border: 1px solid var(--line);
     padding: 20px; margin-top: 8px;
+    border-radius: 12px;
   }
   .hidden { display: none !important; }
 
@@ -65,28 +65,26 @@
   input, select {
     width: 100%; padding: 8px 10px; font-size: 1rem; font-family: inherit;
     background: var(--bg); color: var(--text);
-    border: 1px solid var(--line); border-radius: 0;
+    border: 1px solid var(--line); border-radius: 8px;
   }
   input:focus, select:focus { outline: none; border-color: var(--accent); }
   input::placeholder { color: #6b6860; }
   .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-bottom: 14px; }
 
-  /* Input table: one row per bet */
   table.inputs { width: 100%; border-collapse: collapse; margin-bottom: 16px; }
   table.inputs th { text-align: left; color: var(--muted); font-weight: normal; font-size: 0.85rem; padding: 6px; }
   table.inputs td { padding: 6px; }
   table.inputs td:first-child { white-space: nowrap; font-weight: bold; }
   .na { color: var(--muted); font-style: italic; }
 
-  /* Calculate button looks like the buttons on my site */
   button.calc {
     width: 100%; padding: 8px 14px; font-family: inherit; font-size: 1rem; font-weight: bold;
     background: none; color: var(--text); border: 2px solid var(--text);
     text-transform: uppercase; letter-spacing: 1px; cursor: pointer;
+    border-radius: 8px;
   }
   button.calc:hover { background: var(--accent); border-color: var(--accent); color: var(--bg); }
 
-  /* Results table */
   .result { margin-top: 20px; overflow-x: auto; }
   table.results { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
   table.results th, table.results td { padding: 8px; border-bottom: 1px solid var(--line); text-align: right; }
@@ -97,21 +95,19 @@
     text-transform: uppercase; letter-spacing: 1px;
     padding-top: 18px; border-bottom: none;
   }
-  table.results tr.group td::before { content: "// "; color: var(--accent); }
   table.results tr.note td { text-align: left; color: var(--warn); font-size: 0.82rem; }
   table.results tr.total td { font-weight: bold; }
   .pos { color: var(--good); }
   .neg { color: var(--bad); }
   .error {
     padding: 10px 12px; border-left: 3px solid var(--accent);
-    background: rgba(232, 67, 46, 0.1); color: var(--text);
+    background: rgba(153, 204, 102, 0.1); color: var(--text);
   }
 
   .hint { color: #b8b4aa; font-size: 0.85rem; margin-top: 16px; line-height: 1.6; }
   .hint b { color: var(--text); }
   footer { color: #6b6860; font-size: 0.85rem; margin-top: 24px; text-align: center; }
 
-  /* Phone screens */
   @media (max-width: 600px) {
     h1 { font-size: 1.8rem; }
     .tabs { flex-wrap: wrap; }
@@ -125,13 +121,11 @@
   <h1>Hedge Calculator</h1>
   <p class="subtitle">Lock in profit or limit losses across every outcome of a market.</p>
 
-  <!-- Mode -->
   <div class="tabs">
     <button class="tab active" id="mode-hedge" onclick="setMode('hedge')">Hedge an existing bet</button>
     <button class="tab" id="mode-funds" onclick="setMode('funds')">Split total funds</button>
   </div>
 
-  <!-- Number of outcomes -->
   <div class="tabs small">
     <button class="tab active" id="tab-2" onclick="setOutcomes(2)">2 outcomes</button>
     <button class="tab" id="tab-3" onclick="setOutcomes(3)">3 outcomes</button>
@@ -141,7 +135,6 @@
   <section class="card">
     <p class="subtitle" id="mode-text" style="margin-bottom:16px"></p>
 
-    <!-- Only in "Split total funds" mode -->
     <div class="grid hidden" id="funds-fields">
       <div>
         <label for="total">Total funds (€)</label>
@@ -190,19 +183,14 @@
 </main>
 
 <script>
-// ---------- State ----------
-let mode = "hedge";   // "hedge" or "funds"
-let outcomes = 2;     // 2, 3 or 4
-const STEP = 0.01;    // stakes are always in whole cents
+let mode = "hedge";
+let outcomes = 2;
+const STEP = 0.01;
 
-// Each tab combination (e.g. "hedge-2", "funds-4") keeps its own values here
 const saved = {};
 const FIELDS = ["stake", "total", "favour", "odds1", "odds2", "odds3", "odds4"];
 
-// ---------- Helpers ----------
 
-// Read decimal odds from a text box. Returns NaN if invalid.
-// Accepts a comma too, e.g. "2,50"
 function readOdds(text) {
   text = String(text).trim().replace(",", ".");
   if (text === "") return NaN;
@@ -213,30 +201,20 @@ function euro(x) {
   return "€" + x.toFixed(2);
 }
 
-// Green for profit, red for loss
 function profitCell(x) {
-  if (Math.abs(x) < 0.005) x = 0; // avoid showing "-€0.00"
+  if (Math.abs(x) < 0.005) x = 0;
   const cls = x >= 0 ? "pos" : "neg";
   const sign = x >= 0 ? "+" : "−";
   return `<span class="${cls}">${sign}${euro(Math.abs(x))}</span>`;
 }
 
-// ---------- The maths ----------
-// odds = decimal odds of every outcome, e.g. [3.0, 2.0] or [2.5, 4, 3.5, 9]
-// f    = index of the outcome being favoured (0 = first one)
-// Each function returns the share of the total money for each outcome
-// (the shares add up to 1). Multiply by the total to get stakes.
 
-// Unbiased: every outcome returns the same.  share_i = (1/O_i) / sum(1/O)
 function sharesUnbiased(odds) {
   let sumInv = 0;
   for (const o of odds) sumInv += 1 / o;
   return odds.map(o => (1 / o) / sumInv);
 }
 
-// Biased towards outcome f: every OTHER outcome just returns the total (break even).
-//   share_i = 1/O_i for i != f, and outcome f gets what's left.
-//   Only possible if the others' 1/O add up to less than 1.
 function sharesTowards(odds, f) {
   let othersInv = 0;
   odds.forEach((o, i) => { if (i !== f) othersInv += 1 / o; });
@@ -244,8 +222,6 @@ function sharesTowards(odds, f) {
   return odds.map((o, i) => (i === f ? 1 - othersInv : 1 / o));
 }
 
-// Biased against outcome f (towards the others): outcome f just returns the total.
-//   share_f = 1/O_f, the rest is split so all the others return the same.
 function sharesAgainst(odds, f) {
   let othersInv = 0;
   odds.forEach((o, i) => { if (i !== f) othersInv += 1 / o; });
@@ -253,27 +229,16 @@ function sharesAgainst(odds, f) {
   return odds.map((o, i) => (i === f ? 1 / odds[f] : left * (1 / o) / othersInv));
 }
 
-// Round a number to the nearest step, e.g. roundTo(12.37, 0.1) = 12.4
 function roundTo(x, step) {
   return Math.round(x / step) * step;
 }
 
-// Split a total into stakes that are whole multiples of "step", as close as
-// possible to the exact shares, and adding up to (at most) the total.
-//   1. round every stake down
-//      (outcomes in "breakEven" must not lose, so they are rounded UP instead)
-//   2. give each leftover step to the outcome that currently pays back the least,
-//      so no outcome ends up much worse than the others
-//   3. if rounding up went over the total, take steps back from the outcome
-//      that pays back the most
 function splitTotal(total, shares, step, odds, breakEven = []) {
-  // Work in whole "units" (e.g. cents) to avoid floating-point errors
   const units = Math.floor(total / step + 1e-9);
   const base = shares.map((s, i) =>
     breakEven.includes(i) ? Math.ceil(s * units - 1e-9) : Math.floor(s * units + 1e-9));
   let left = units - base.reduce((a, b) => a + b, 0);
 
-  // Only these outcomes get adjusted
   const free = shares.map((s, i) => i).filter(i => !breakEven.includes(i));
   const payback = i => base[i] * odds[i];
 
@@ -293,20 +258,16 @@ function splitTotal(total, shares, step, odds, breakEven = []) {
   return base.map(u => u * step);
 }
 
-// Profit for every possible result
 function profitsFor(stakes, odds) {
   const total = stakes.reduce((a, b) => a + b, 0);
   return { total, list: stakes.map((s, i) => s * odds[i] - total) };
 }
 
-// ---------- Page controls ----------
 
-// Name of the tab combination we're on, e.g. "hedge-2" or "funds-3"
 function tabKey() {
   return mode + "-" + outcomes;
 }
 
-// Remember what's typed in the current tab (and its result)
 function saveTab() {
   const data = {};
   for (const id of FIELDS) data[id] = document.getElementById(id).value;
@@ -314,7 +275,6 @@ function saveTab() {
   saved[tabKey()] = data;
 }
 
-// Put back what was typed in this tab before (or empty boxes if it's new)
 function loadTab() {
   const data = saved[tabKey()];
   for (const id of FIELDS) {
@@ -346,7 +306,6 @@ function setOutcomes(n) {
   loadTab();
 }
 
-// Show/hide fields and change labels for the current mode and outcome count
 function updateForm() {
   const hedge = mode === "hedge";
 
@@ -365,7 +324,6 @@ function updateForm() {
       : "Outcome " + i;
   }
 
-  // Fill the "outcome to favour" dropdown
   const fav = document.getElementById("favour");
   fav.innerHTML = "";
   for (let i = 1; i <= outcomes; i++) {
@@ -373,13 +331,11 @@ function updateForm() {
   }
 }
 
-// ---------- Main ----------
 
 function calculate() {
   const box = document.getElementById("result");
   const step = STEP;
 
-  // Read odds
   const odds = [];
   for (let i = 1; i <= outcomes; i++) {
     odds.push(readOdds(document.getElementById("odds" + i).value));
@@ -396,7 +352,6 @@ function calculate() {
   }
 }
 
-// Mode 1: the first stake is fixed, work out the hedge stakes
 function calculateHedge(odds, step, box) {
   const S = Number(document.getElementById("stake").value);
   if (document.getElementById("stake").value === "" || isNaN(S) || S <= 0) {
@@ -404,7 +359,6 @@ function calculateHedge(odds, step, box) {
     return;
   }
 
-  // roundUp = true means hedge stakes are rounded up so those outcomes don't lose
   const strategies = [
     { name: "Unbiased",                    shares: sharesUnbiased(odds), roundUp: false },
     { name: "Biased towards original bet", shares: sharesTowards(odds, 0), roundUp: true },
@@ -420,7 +374,6 @@ function calculateHedge(odds, step, box) {
       html += notPossibleRow();
       continue;
     }
-    // Scale the shares so the original bet's stake is exactly S
     const total = S / s.shares[0];
     const exact = s.shares.map(x => x * total);
     const stakes = exact.map((x, i) => {
@@ -433,7 +386,6 @@ function calculateHedge(odds, step, box) {
   box.innerHTML = html + "</table>";
 }
 
-// Mode 2: a total amount of money is split across all outcomes
 function calculateFunds(odds, step, box) {
   const input = document.getElementById("total").value;
   const T = Number(input);
@@ -466,7 +418,6 @@ function calculateFunds(odds, step, box) {
   box.innerHTML = html + "</table>";
 }
 
-// ---------- Table building ----------
 
 function tableStart() {
   return `<table class="results">
@@ -490,7 +441,6 @@ function rows(names, stakes, odds) {
   return html;
 }
 
-// Set up the form when the page loads
 updateForm();
 </script>
 </body>
