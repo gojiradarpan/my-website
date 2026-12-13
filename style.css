@@ -137,6 +137,16 @@ p {
   gap: 24px;
 }
 
+.sub + .cards {
+  margin-top: 48px;
+}
+
+.card .date {
+  font-size: 0.8rem;
+  font-weight: 500;
+  color: var(--green);
+}
+
 .card {
   display: flex;
   flex-direction: column;
