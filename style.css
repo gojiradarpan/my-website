@@ -176,6 +176,15 @@ p {
   line-height: 1.6;
 }
 
+.card ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  color: var(--grey-text);
+  font-size: 0.95rem;
+  line-height: 1.8;
+}
+
 .card .open {
   margin-top: auto;
   padding-top: 24px;
