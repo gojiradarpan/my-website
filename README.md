@@ -18,6 +18,15 @@ My personal portfolio website. I'm a first-year **Industrial Information Technol
 | Projects | School assignments from the LAB Web Developing course (autumn 2026), personal projects |
 | Contact | GitHub, LinkedIn and email |
 
+## 🧪 Personal projects
+
+Each personal project lives in its own repo with its own live site. The portfolio just links to them.
+
+| Project | What it is | Repo | Live |
+|---------|------------|------|------|
+| Light Clock | Time dilation demo with a speed slider and canvas animation | [light-clock](https://github.com/gojiradarpan/light-clock) | [open](https://gojiradarpan.github.io/light-clock/) |
+| Hedge Calculator | Works out hedge bet stakes for 2 to 4 outcomes | [hedge-calculator](https://github.com/gojiradarpan/hedge-calculator) | [open](https://gojiradarpan.github.io/hedge-calculator/) |
+
 ## 🗂️ Project structure
 
 ```
@@ -26,7 +35,7 @@ my-website/
 ├── style.css                   # Shared styles
 └── projects/
     ├── school-assignments/     # Web Developing course projects
-    └── personal-projects/      # Things I build on my own (Light Clock demo, Hedge Calculator)
+    └── personal-projects/      # Page linking to my own projects (each in its own repo)
 ```
 
 ## 🛠️ Built with
