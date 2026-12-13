@@ -151,32 +151,19 @@ p {
   border-color: var(--green);
 }
 
-.card .top {
-  display: flex;
-  justify-content: space-between;
-  font-size: 0.8rem;
-  font-weight: 500;
-  color: var(--grey-text);
-}
-
-.card .top span:first-child {
-  color: var(--green);
-}
-
 .card h3 {
   font-size: 1.4rem;
   font-weight: 600;
   letter-spacing: -0.3px;
   margin: 20px 0 10px;
+  color: var(--green);
 }
 
-.card ul {
-  list-style: none;
-  padding: 0;
+.card .intro {
   margin: 0;
   color: var(--grey-text);
   font-size: 0.95rem;
-  line-height: 1.8;
+  line-height: 1.6;
 }
 
 .card .open {
