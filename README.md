@@ -26,7 +26,7 @@ my-website/
 ├── style.css                   # Shared styles
 └── projects/
     ├── school-assignments/     # Web Developing course projects
-    └── personal-projects/      # Things I build on my own (Light Clock demo)
+    └── personal-projects/      # Things I build on my own (Light Clock demo, Hedge Calculator)
 ```
 
 ## 🛠️ Built with
