@@ -166,6 +166,9 @@ p {
   font-weight: 600;
   letter-spacing: -0.3px;
   margin: 20px 0 10px;
+}
+
+#projects .card h3 {
   color: var(--green);
 }
 
