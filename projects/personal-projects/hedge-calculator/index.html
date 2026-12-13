@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Hedge Calculator | Darpan Bhandari</title>
+<link rel="stylesheet" href="style.css">
+<script src="script.js" defer></script>
+</head>
+<body>
+<main>
+  <a class="back" href="../index.html">← BACK</a>
+  <h1>Hedge Calculator</h1>
+  <p class="subtitle">Lock in profit or limit losses across every outcome of a market.</p>
+
+  <div class="tabs">
+    <button class="tab active" id="mode-hedge" onclick="setMode('hedge')">Hedge an existing bet</button>
+    <button class="tab" id="mode-funds" onclick="setMode('funds')">Split total funds</button>
+  </div>
+
+  <div class="tabs small">
+    <button class="tab active" id="tab-2" onclick="setOutcomes(2)">2 outcomes</button>
+    <button class="tab" id="tab-3" onclick="setOutcomes(3)">3 outcomes</button>
+    <button class="tab" id="tab-4" onclick="setOutcomes(4)">4 outcomes</button>
+  </div>
+
+  <section class="card">
+    <p class="subtitle" id="mode-text" style="margin-bottom:16px"></p>
+
+    <div class="grid hidden" id="funds-fields">
+      <div>
+        <label for="total">Total funds (€)</label>
+        <input id="total" type="number" min="0" step="any" placeholder="e.g. 100">
+      </div>
+      <div>
+        <label for="favour">Outcome to favour (for biased options)</label>
+        <select id="favour"></select>
+      </div>
+    </div>
+
+    <table class="inputs">
+      <tr><th></th><th id="stake-head">Stake (€)</th><th>Odds</th></tr>
+      <tr id="row1">
+        <td id="label1">Original bet</td>
+        <td class="stake-col"><input id="stake" type="number" min="0" step="any" placeholder="e.g. 10"></td>
+        <td><input id="odds1" placeholder="e.g. 3.00"></td>
+      </tr>
+      <tr id="row2">
+        <td id="label2">Hedge bet 1</td>
+        <td class="stake-col na">calculated</td>
+        <td><input id="odds2" placeholder="e.g. 2.00"></td>
+      </tr>
+      <tr id="row3">
+        <td id="label3">Hedge bet 2</td>
+        <td class="stake-col na">calculated</td>
+        <td><input id="odds3" placeholder="e.g. 4.50"></td>
+      </tr>
+      <tr id="row4">
+        <td id="label4">Hedge bet 3</td>
+        <td class="stake-col na">calculated</td>
+        <td><input id="odds4" placeholder="e.g. 6.00"></td>
+      </tr>
+    </table>
+
+    <button class="calc" onclick="calculate()">Calculate</button>
+    <div class="result" id="result"></div>
+  </section>
+
+  <p class="hint">
+    <b>Unbiased:</b> same profit (or loss) whatever happens.<br>
+    <b>Biased towards one side:</b> the other side breaks even, and the favoured side gets all the extra profit.<br>
+    Odds are in decimal format. Odds can change before you place your bets.
+  </p>
+  <footer>Built by Darpan Bhandari</footer>
+</main>
+</body>
+</html>
