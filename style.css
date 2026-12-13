@@ -293,3 +293,34 @@ footer p {
     grid-template-columns: 1fr;
   }
 }
+
+
+/* Glow on "Open →" when the mouse is over the clickable area */
+.card .open {
+  width: fit-content;
+  transition: color 0.5s ease, text-shadow 0.5s ease;
+}
+
+.card .open::after {
+  display: inline-block;
+}
+
+a.open:hover,
+a.card:hover .open {
+  color: #ebfcd8;
+  text-shadow:
+    0 0 6px rgba(235, 255, 210, 0.9),
+    0 0 15px rgba(170, 220, 120, 0.9),
+    0 0 32px rgba(153, 204, 102, 0.75),
+    0 0 55px rgba(153, 204, 102, 0.45);
+}
+
+a.open:hover::after,
+a.card:hover .open::after {
+  animation: nudge 1.4s ease-in-out infinite;
+}
+
+@keyframes nudge {
+  0%, 100% { transform: translateX(3px); }
+  50% { transform: translateX(8px); }
+}
