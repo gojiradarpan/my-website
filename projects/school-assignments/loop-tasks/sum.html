@@ -10,9 +10,41 @@
         max-width: 400px;
         text-align: center;
       }
+      .site-nav {
+        display: flex;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+        gap: 10px;
+        padding-bottom: 12px;
+        margin-bottom: 20px;
+        border-bottom: 1px solid #cccccc;
+      }
+      .site-nav a {
+        color: #111111;
+        font-weight: bold;
+        text-decoration: none;
+      }
+      .site-nav a:hover {
+        text-decoration: underline;
+      }
+      .site-nav .home {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .site-nav .home img {
+        width: 32px;
+        height: 32px;
+      }
     </style>
+    <link rel="icon" type="image/svg+xml" href="../../../logo.svg">
   </head>
   <body>
+    <nav class="site-nav">
+      <a class="home" href="../../../index.html"><img src="../../../logo.svg" alt="">Darpan Bhandari</a>
+      <a href="index.html">Loop Tasks</a>
+    </nav>
     <div class="box">
       <h1>Sum of numbers 1 to N</h1>
       <p>Give N:</p>
