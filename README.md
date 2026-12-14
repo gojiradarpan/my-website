@@ -27,6 +27,7 @@ Each personal project lives in its own repo with its own live site. The portfoli
 | Light Clock | Time dilation demo with a speed slider and canvas animation | [light-clock](https://github.com/gojiradarpan/light-clock) | [open](https://gojiradarpan.github.io/light-clock/) |
 | Hedge Calculator | Works out hedge bet stakes for 2 to 4 outcomes | [hedge-calculator](https://github.com/gojiradarpan/hedge-calculator) | [open](https://gojiradarpan.github.io/hedge-calculator/) |
 | Free Bet to Cash | Shows how much of a free bet you can turn into cash, for 2 to 4 outcomes | [free-bet-to-cash](https://github.com/gojiradarpan/free-bet-to-cash) | [open](https://gojiradarpan.github.io/free-bet-to-cash/) |
+| Currency Converter | Converts USD, EUR and NPR with live Nepal Rastra Bank rates and a margin percentage | [currency-converter](https://github.com/gojiradarpan/currency-converter) | [open](https://gojiradarpan.github.io/currency-converter/) |
 
 ## 🗂️ Project structure
 
