@@ -56,6 +56,17 @@ nav > a {
   font-size: 0.95rem;
 }
 
+.home {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.home img {
+  width: 36px;
+  height: 36px;
+}
+
 nav ul {
   display: flex;
   flex-wrap: wrap;
