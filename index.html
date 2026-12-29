@@ -79,6 +79,7 @@
 
     <script>
       const btn = document.getElementById("copy-btn");
+      let timer;
       btn.addEventListener("click", function () {
         const box = document.createElement("textarea");
         box.value = "darpanbh25@gmail.com";
@@ -86,8 +87,12 @@
         box.select();
         document.execCommand("copy");
         document.body.removeChild(box);
-        btn.textContent = "Copied!";
-        setTimeout(() => (btn.textContent = "Copy email"), 2000);
+        clearTimeout(timer);
+        btn.innerHTML = "<span>Copied! ✓</span>";
+        btn.classList.remove("jump");
+        void btn.offsetWidth;
+        btn.classList.add("jump");
+        timer = setTimeout(() => (btn.innerHTML = "<span>Copy email</span>"), 2000);
       });
     </script>
   </body>
